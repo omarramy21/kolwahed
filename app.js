@@ -1025,6 +1025,7 @@
     det.appendChild(modeWrap);
     main.appendChild(det);
 
+    var shareBar = ce('div', 'shareBar');
     var share = ce('button', 'btn lime big-cta');
     share.type = 'button';
     share.appendChild(icon('share'));
@@ -1040,7 +1041,8 @@
         copyText(txt).then(function () { toast('اتنسخت — الصقها في الجروب'); });
       }
     };
-    main.appendChild(share);
+    shareBar.appendChild(share);
+    main.appendChild(shareBar);
 
     var back = ce('button', 'linkBtn', '↩ عدّل الأوردر الأصلي');
     back.type = 'button';
