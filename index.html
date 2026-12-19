@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كل واحد بحسابه — قسّم حساب الأوردر بين صحابك</title>
+<meta name="description" content="كل واحد بحسابه: الصق أوردر الدليفري أو صوّره أو قوله بصوتك، والتطبيق يقسم الحساب بين الصحاب — التوصيل والخدمة والضريبة داخلين في القسمة، وكل واحد يدفع اللي طلبه بالظبط.">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="author" content="عمر رامي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="كل واحد بحسابه">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="icon-192.png" alt="" width="44" height="44">
+      <div>
+        <h1 id="appName">كل واحد بحسابه</h1>
+        <p id="appTag">حساب الأوردر بين الصحاب</p>
+      </div>
+    </div>
+    <button id="btnReset" class="ghost" type="button" hidden>أوردر جديد</button>
+  </header>
+
+  <nav id="steps" class="steps" aria-label="خطوات"></nav>
+
+  <main id="main"></main>
+
+  <footer class="foot">
+    <span>تصميم وبرمجة <b id="devName">عمر رامي</b> · <a id="devPhone" href="tel:+201112147554">01112147554</a></span>
+    <button id="footAbout" class="footLink" type="button">عن التطبيق</button>
+  </footer>
+</div>
+
+<div id="busy" class="busy" hidden>
+  <div class="busyCard">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="busyText">بقرا الأوردر…</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;color:#fff">لازم تشغّل الجافاسكريبت عشان التطبيق يشتغل.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
