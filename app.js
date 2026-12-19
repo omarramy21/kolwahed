@@ -1266,7 +1266,7 @@
 
     var card = ce('div', 'card center');
     var im = ce('img');
-    im.src = 'icon-192.png';
+    im.src = 'icon-app-192.png';
     im.width = 76; im.height = 76;
     im.alt = '';
     im.className = 'aboutIcon';
