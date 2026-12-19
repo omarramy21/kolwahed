@@ -1,6 +1,6 @@
 /* قسمها — service worker
    بيفضّل التطبيق شغال أوفلاين (الوضع اليدوي واللصق) بعد أول فتح. */
-var VERSION = 'qasmaha-v2';
+var VERSION = 'qasmaha-v3';
 var PREFIX = 'qasmaha-';
 var CORE = [
   './',
@@ -39,6 +39,9 @@ self.addEventListener('fetch', function (e) {
   /* الوسيط بتاع الـAI — ما نتدخّلش فيه */
   if (url.hostname.indexOf('script.google') >= 0 || url.hostname.indexOf('googleusercontent') >= 0) return;
   if (url.origin !== self.location.origin) return;
+
+  /* النسخة الجديدة v2 ليها الـservice worker بتاعها — مانلمسهاش */
+  if (url.pathname.indexOf('/kolwahed/v2/') === 0) return;
 
   /* التنقل: نجرب النت الأول، ولو وقع نرجّع الصفحة المحفوظة */
   if (req.mode === 'navigate') {
