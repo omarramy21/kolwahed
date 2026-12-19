@@ -1,6 +1,7 @@
 /* قسمها — service worker
    بيفضّل التطبيق شغال أوفلاين (الوضع اليدوي واللصق) بعد أول فتح. */
-var VERSION = 'qasmaha-v1';
+var VERSION = 'qasmaha-v2';
+var PREFIX = 'qasmaha-';
 var CORE = [
   './',
   './index.html',
@@ -23,7 +24,8 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        if (k !== VERSION) return caches.delete(k);
+        /* نمسح كاشات تطبيقنا بس — ما نلمسش كاش أي تطبيق تاني على نفس الدومين */
+        if (k.indexOf(PREFIX) === 0 && k !== VERSION) return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
   );
