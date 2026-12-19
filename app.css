@@ -778,3 +778,14 @@ body.noScroll { overflow: hidden; }
   padding: 16px 6px 4px;
   cursor: pointer;
 }
+
+/* زرار المشاركة ثابت تحت */
+.shareBar {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 0 6px;
+  margin-top: 10px;
+  background: linear-gradient(to top, var(--paper) 72%, rgba(251, 247, 240, 0));
+  z-index: 5;
+}
+.shareBar .btn { margin-top: 0; }
