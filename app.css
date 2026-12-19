@@ -640,3 +640,141 @@ pre.share {
 .credit { margin: 6px 0; font-size: 16px; color: var(--ink); }
 .credit b { color: var(--green); font-weight: 800; }
 .credit a { color: var(--green); font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   الواجهة المبسّطة — شاشة إدخال واحدة وشاشة نتيجة واحدة
+   ============================================================ */
+textarea.big-input {
+  min-height: 230px;
+  font-size: 19px;
+  line-height: 1.9;
+  border-width: 2px;
+}
+.sideRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.sideBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line2);
+  background: #fff;
+  color: var(--green);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sideBtn:active { background: var(--greenSoft); }
+.sideBtn.rec { background: var(--green); color: #fff; border-color: var(--green); }
+.sideBtn .ic svg { width: 22px; height: 22px; }
+.sideBtn.ready { border-color: var(--green); background: var(--greenSoft); }
+
+.imgChip { position: relative; margin-top: 12px; display: inline-block; }
+.imgChip img { max-height: 130px; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.chipX {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--bad);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.btn.big-cta { min-height: 66px; font-size: 23px; margin-top: 16px; border-radius: 18px; }
+
+.linkBtn {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--green);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 15px 6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* صفوف النتيجة */
+button.prow {
+  width: 100%;
+  text-align: right;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button.prow:active { background: var(--greenSoft); }
+
+/* الزيادات المطوية */
+.extrasBox {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 12px 0 0;
+  padding: 0 14px;
+}
+.extrasBox summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-weight: 700;
+  color: var(--green);
+  font-size: 15.5px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.extrasBox summary::-webkit-details-marker { display: none; }
+.extrasBox summary::after { content: '⌄'; color: var(--green); font-size: 18px; margin-inline-start: 8px; }
+.extrasBox[open] summary::after { content: '⌃'; }
+.extrasBox summary b { color: var(--amberInk); font-weight: 800; }
+.extrasBox[open] { padding-bottom: 16px; }
+
+/* شيت التعديل */
+body.noScroll { overflow: hidden; }
+.sheetWrap {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 28, 28, .45);
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet {
+  background: var(--paper);
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  padding: 16px 16px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, .22);
+  -webkit-overflow-scrolling: touch;
+}
+.sheetHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sheetHead b { font-size: 18px; color: var(--ink); }
+.sheetName { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.sheetItems { margin: 4px 0 0; }
+.dangerLink {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--bad);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 16px 6px 4px;
+  cursor: pointer;
+}
